@@ -54,16 +54,22 @@ if(route===0||route===4){
 }
 if(route===0){
  const scenes=[["5227","Grand reception"],["5213","Evening lights"],["5224","Table styling"],["tour0","Banquet halls"]]
- let index=0,paused=reduced
+ let index=0,paused=false
  const pause=$("#pause")
  function changeScene(step){
  index=(index+step+scenes.length)%scenes.length
  const [file,title]=scenes[index]
  $(".slidebar span").textContent="0"+(index+1)+"  /  "+title
- $("#scene").innerHTML='<video muted playsinline poster="assets/images/'+(file==="tour0"?1616113:file)+'.webp"></video>'
+ $("#scene").innerHTML='<video autoplay muted playsinline preload="auto" poster="assets/images/'+(file==="tour0"?1616113:file)+'.webp"></video>'
  const video=$("#scene video")
+ video.muted=true
+ video.autoplay=true
  video.onended=()=>changeScene(1)
- if(!paused){video.src="assets/videos/"+file+".mp4";video.play().catch(()=>setPaused(true))}
+ if(!paused){
+  video.src="assets/videos/"+file+".mp4"
+  video.load()
+  video.play().catch(()=>setPaused(true))
+ }
  }
  function setPaused(value){
  paused=value

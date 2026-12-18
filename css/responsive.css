@@ -1,0 +1,43 @@
+@media(max-width:1150px){
+#menu{display:flex;background:none;font-size:24px;padding:10px}
+header .btn{margin-left:auto}
+nav{position:absolute;top:100%;right:0;width:min(360px,100%);background:var(--green);display:grid;padding:16px;gap:4px;transform:translateX(100%);visibility:hidden;transition:.4s;max-height:80svh;overflow:auto}
+.expanded nav{visibility:visible;transform:none}
+.grid{grid-template-columns:1fr 1fr}
+.copy{width:62%}
+.hero h1{font-size:8vw}
+}
+@media(max-width:850px){
+header{height:70px}
+.hero{align-items:end;padding:clamp(310px,40svh,520px) 0 90px}
+.hero video{left:0;height:68%;object-position:62% 30%}
+.shade{background:linear-gradient(#100b08aa,transparent 23%,#17181033 35%,#171810 66%)}
+.copy{width:100%;padding:0 10px}
+.hero h1{font-size:12.7vw;margin:10px 0}
+.hero small{font-size:9px;letter-spacing:3px}
+.orn{margin-bottom:14px}
+.orn img{width:48px}
+.date{margin:10px auto}
+#clock{margin:24px auto;font-size:8px}
+#clock div{width:22%;max-width:95px}
+strong{font-size:32px}
+.actions{gap:8px}
+.actions .btn{font-size:9px;padding:15px 11px;letter-spacing:1px}
+.split{grid-template-columns:1fr}
+.chapter:nth-of-type(even) img{order:0}
+#album{columns:2}
+aside{right:12px;bottom:14px}
+.wrap{padding-top:105px}
+}
+@media(max-width:640px){
+.grid{grid-template-columns:minmax(0,1fr)}
+section>div{padding:22px}
+.brand{font-size:30px}
+.hero{padding-top:36svh}
+.date{font-size:5vw}
+i{margin:0 4px}
+#album{column-gap:7px}
+#album button{margin-bottom:7px}
+#filters button{font-size:9px;padding:10px}
+}
+

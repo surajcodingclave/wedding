@@ -1,0 +1,7 @@
+@keyframes enter{from{opacity:0;transform:translateY(18px)}}
+@keyframes float{to{transform:translateY(5px)}}
+@keyframes leave{to{opacity:0;visibility:hidden}}
+.loader{position:fixed;inset:0;z-index:20;background:var(--green) url(../assets/icons/lotus.svg) center/85px no-repeat;animation:leave .45s .15s forwards;pointer-events:none}
+.copy,.wrap,#invite,article img,#wishes section,form h3,#sound{animation:enter .8s both}
+.orn img,.scroll span{animation:float 2s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.loader{display:none}}
